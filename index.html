@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nindiya — Bedtime Stories for Little Dreamers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Nunito:wght@300;400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- ===== STARFIELD CANVAS ===== -->
+<canvas id="starfield"></canvas>
+
+<div class="day-sky" id="day-sky">
+  <div class="day-rainbow"></div>
+
+  <div class="day-cloud c1"></div>
+  <div class="day-cloud c2"></div>
+  <div class="day-cloud c3"></div>
+
+  <div class="day-birds g1">
+    <div class="day-bird b1"></div>
+    <div class="day-bird b2"></div>
+    <div class="day-bird b3"></div>
+  </div>
+
+  <div class="day-birds g2">
+    <div class="day-bird b2"></div>
+    <div class="day-bird b3"></div>
+    <div class="day-bird b4"></div>
+    <div class="day-bird b5"></div>
+  </div>
+</div>
+
+<div class="evening-glow" id="evening-glow"></div>
+
+<!-- ===== CONSENT GATE ===== -->
+<div id="consent-gate">
+  <div class="cg-box">
+    <div class="cg-moon">🌙</div>
+    <h1 class="cg-title">Nindiya</h1>
+<p class="cg-sub">Bedtime stories from the heart of India</p>
+<div class="cg-badge">🛡️ No Ads • No In-App Tracking • Local-First</div>
+
+<div class="cg-summary">
+  <strong>Before we begin:</strong> Nindiya is a bedtime story app for children aged 2–10, designed to be used with parental or guardian involvement.
+  This version stores only app data needed to make the experience work on this device — such as playback progress, favourites, recently played stories, language and display preferences.
+  We do <strong>not</strong> use accounts, ads, or in-app analytics.
+  Microphone access is optional and used only for local voice detection in Listening Mode.
+  The web version also loads fonts from Google Fonts.
+</div>
+
+<div class="cg-pp-row">
+  <span style="color:var(--tdim);font-size:.79rem">By continuing, you confirm you are a parent or guardian and agree to our</span>
+  <button class="cg-pp-btn" onclick="toggleCgPP()">Privacy Policy</button>
+  <span style="color:var(--tdim);font-size:.79rem">for this beta version.</span>
+</div>
+
+<div class="cg-pp-expand" id="cg-pp-expand">
+  <h4>What this app stores</h4>
+  <p>Nindiya stores app data locally on this device, including consent acknowledgement, story playback progress, favourites, recently played stories, language selection, and display or reading preferences. This data is used only to run the app experience and is not uploaded by us to our servers.</p>
+
+  <h4>Microphone (Listening Mode)</h4>
+  <p>Listening Mode may request microphone access solely to detect voice activity so narration can pause or adapt while a parent or child is speaking. Audio is processed locally in real time. It is not recorded, stored, or transmitted by us.</p>
+
+  <h4>Google Fonts</h4>
+  <p>The web version loads fonts from Google Fonts. Google may receive technical request information such as IP address or browser metadata under its own privacy practices.</p>
+
+  <h4>Children's Privacy</h4>
+  <p>We do not intentionally collect children's personal data through the in-app experience for this MVP. We do not use targeted advertising, behavioural tracking, or third-party analytics in the child-facing app flow.</p>
+
+  <h4>Your Control</h4>
+  <p>You can clear locally stored app data at any time by clearing this site's browser storage. Replace the support email below with your real contact before sharing externally: support@nindiya.app</p>
+</div>
+
+<button class="btn-consent" onclick="grantConsent()">✓ I am a parent / guardian — Continue</button>
+<button class="btn-decline" onclick="declineConsent()">I'll come back later</button>
+  </div>
+</div>
+
+<!-- ===== PRIVACY POLICY MODAL ===== -->
+<div id="pp-ov" class="hidden">
+  <div class="pp-box">
+    <div class="pp-hdr">
+      <h2>Privacy Policy</h2>
+      <button class="pp-close" onclick="closePP()">✕</button>
+    </div>
+    <div class="pp-body">
+  <div class="pp-badge">✓ Minimal Data • Local-First • No In-App Tracking</div>
+  <p><strong>Effective Date:</strong> 15 March 2026 &nbsp;|&nbsp; <strong>App:</strong> Nindiya Bedtime Stories &nbsp;|&nbsp; <strong>Status:</strong> Beta / MVP Version</p>
+
+  <h3>1. About This App</h3>
+  <p>Nindiya ("we", "our", "the App") is a local-first bedtime story application for children aged 2–10 and their parents or guardians. This version is designed to run primarily on the user's device and does not require an account.</p>
+
+  <h3>2. Our Privacy Approach</h3>
+  <p>We use a minimal-data design. In this MVP version, we do not use in-app advertising, do not use in-app analytics, do not create behavioural profiles, and do not intentionally collect child personal data through the app experience beyond what is strictly necessary to run the app locally on the device.</p>
+
+  <h3>3. Data Stored Locally on Your Device</h3>
+  <p>To make the app function properly, Nindiya stores certain app data locally on your device using browser storage. This may include:</p>
+  <ul>
+    <li>a parental acknowledgement / consent flag</li>
+    <li>story playback progress</li>
+    <li>favourites</li>
+    <li>recently played stories</li>
+    <li>language preference</li>
+    <li>theme or display preference</li>
+    <li>reader or font-size preference</li>
+  </ul>
+  <p>This locally stored app data is used only to provide app functionality and improve continuity on your device. It is not transmitted by us to our servers in this MVP version.</p>
+
+  <h3>4. Data We Do Not Intentionally Collect In-App</h3>
+  <p>In the MVP version of Nindiya, we do not intentionally collect through the in-app child-facing experience:</p>
+  <ul>
+    <li>child names</li>
+    <li>parent names</li>
+    <li>email addresses</li>
+    <li>phone numbers</li>
+    <li>postal addresses</li>
+    <li>exact date of birth</li>
+    <li>location data</li>
+    <li>contacts</li>
+    <li>photos, videos, or uploaded audio</li>
+    <li>advertising identifiers</li>
+    <li>behavioural tracking data for targeted advertising</li>
+  </ul>
+
+  <h3>5. Microphone Access (Optional)</h3>
+  <p>Listening Mode may request access to your device's microphone solely for local voice-activity detection, such as pausing or adapting narration when a parent or child is speaking.</p>
+  <p><strong>We do not record, store, or transmit microphone audio.</strong> Audio is processed locally in real time for this feature only. If microphone access is denied, some listening features may be limited.</p>
+
+  <h3>6. Google Fonts and External Requests</h3>
+  <p>The web version of Nindiya loads fonts from Google Fonts. As a result, Google may receive technical request information such as IP address, browser information, or similar network metadata in accordance with its own privacy practices. We do not control Google's privacy practices.</p>
+
+  <h3>7. Children's Privacy</h3>
+  <p>Nindiya is intended for use by children with parental or guardian involvement. We do not intentionally process children's personal data through the in-app MVP experience beyond device-local functional data necessary to provide the app. We do not use targeted advertising, behavioural monitoring, or third-party analytics in the child-facing flow.</p>
+
+  <h3>8. Parent / Guardian Feedback and Support</h3>
+  <p>If a parent or guardian contacts us directly for support or feedback, we may process the information voluntarily provided in that communication, such as an email address, device details, app version, or a support message. We use that information only to respond to the request, troubleshoot issues, and improve the app.</p>
+  <p>Please replace the email below with your real support or grievance email before distributing the app externally.</p>
+
+  <h3>9. Data Transfers</h3>
+  <p>In this MVP version, we do not intentionally transfer personal data through the app itself, except to the extent that external infrastructure providers such as Google Fonts or app distribution / beta testing platforms may independently process technical information under their own systems and policies.</p>
+
+  <h3>10. Security</h3>
+  <p>We use a minimal-data, local-first design to reduce privacy risk. However, no software or device environment can be guaranteed to be perfectly secure. Users should keep their devices updated and protected.</p>
+
+  <h3>11. Your Choices and Controls</h3>
+  <ul>
+    <li>You may stop using the app at any time.</li>
+    <li>You may clear browser site data to remove locally stored app preferences and progress.</li>
+    <li>You may deny microphone permission and continue using the app without microphone-based features.</li>
+    <li>You may contact us for privacy-related questions or concerns.</li>
+  </ul>
+
+  <h3>12. Beta Version Notice</h3>
+  <p>This version of Nindiya is an MVP / beta build. Features, data practices, and permissions may change as the product evolves. If we materially change our data practices, we will update this Privacy Policy accordingly.</p>
+
+  <h3>13. Contact / Grievance</h3>
+  <p>For privacy questions, support, or grievance-related concerns, contact:</p>
+  <p><strong>Name:</strong> Nindiya Privacy / Grievance Contact<br>
+  <strong>Email:</strong> support@nindiya.app<br>
+  <strong>Response Time:</strong> Within 30 days of receipt of a grievance or privacy-related concern.</p>
+
+  <h3>14. Changes to This Policy</h3>
+  <p>We may revise this Privacy Policy from time to time. When we do, we will update the effective date and the text shown in the app, where appropriate.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODE PICKER ===== -->
+<div id="mode-picker" class="modal-ov hidden">
+  <div class="mode-box">
+    <h2 class="mode-title">How would you like to enjoy this story?</h2>
+    <p class="mode-sname" id="mode-story-name"></p>
+    <div class="mode-cards">
+      <div class="mode-card" onclick="startMode('read')">
+        <div class="mode-icon">📖</div>
+        <div>
+          <div class="mode-name">Read Together</div>
+          <div class="mode-desc">Candlelit reading mode — parent reads aloud to child. Tap to advance paragraphs.</div>
+        </div>
+      </div>
+      <div class="mode-card" onclick="startMode('listen')">
+        <div class="mode-icon">🎙</div>
+        <div>
+          <div class="mode-name">Listen Alone</div>
+          <div class="mode-desc">Audio narration plays until child speaks. Includes breathing exercise for sleep.</div>
+        </div>
+      </div>
+      <div class="mode-card" onclick="startMode('text')">
+        <div class="mode-icon">📜</div>
+        <div>
+          <div class="mode-name">Story Text</div>
+          <div class="mode-desc">Classic reader — scroll through the full story at your own pace.</div>
+        </div>
+      </div>
+    </div>
+    <button class="mode-close" onclick="closeModePicker()">✕ Cancel</button>
+  </div>
+</div>
+
+<!-- ===== READING MODE ===== -->
+<div id="reading-mode" class="hidden">
+  <div class="rm-top">
+  <div class="rm-top-left">
+    <div class="rm-label"><span class="rm-flame">🕯</span> Reading Together</div>
+    <div class="rm-page" id="rm-page">1 / 1</div>
+  </div>
+
+  <div class="rm-ctrls">
+    <button class="rm-fbtn" onclick="rmFontSize(-1)">A−</button>
+    <button class="rm-fbtn" onclick="rmFontSize(1)">A+</button>
+    <button class="rm-x" onclick="closeReadingMode()">✕</button>
+  </div>
+</div>
+  <div class="rm-body" id="rm-body" onclick="rmTap(event)">
+  <button class="rm-nav rm-nav-left" id="rm-prev-btn" onclick="rmPrev(event)">‹</button>
+  <div class="rm-para" id="rm-para"></div>
+  <button class="rm-nav rm-nav-right" id="rm-next-btn" onclick="rmNext(event)">›</button>
+  <div class="rm-hint" id="rm-hint">Tap or use arrows to move through the story</div>
+</div>
+  <div class="rm-dots" id="rm-dots"></div>
+</div>
+
+<!-- ===== LISTENING MODE ===== -->
+<div id="listening-mode" class="hidden">
+
+  <!-- Emotion check-in -->
+  <div id="emotion-check">
+    <h2 class="ec-title">How are you feeling right now?</h2>
+    <p class="ec-sub">Tell me how your heart feels — I will find the perfect story for you 🌙</p>
+    <div class="ec-row">
+      <button class="ec-btn" onclick="pickEmotion('happy')"><span class="ec-em">😄</span><span class="ec-lbl">Happy</span></button>
+      <button class="ec-btn" onclick="pickEmotion('calm')"><span class="ec-em">😌</span><span class="ec-lbl">Calm</span></button>
+      <button class="ec-btn" onclick="pickEmotion('tired')"><span class="ec-em">😴</span><span class="ec-lbl">Sleepy</span></button>
+      <button class="ec-btn" onclick="pickEmotion('sad')"><span class="ec-em">🥺</span><span class="ec-lbl">Sad</span></button>
+      <button class="ec-btn" onclick="pickEmotion('excited')"><span class="ec-em">🤩</span><span class="ec-lbl">Excited</span></button>
+    </div>
+  </div>
+
+  <!-- Breathing exercise -->
+  <div id="breath-modal" class="hidden">
+    <h2 class="bm-title">Let's take a breath 🌬</h2>
+    <p class="bm-sub">3 gentle breaths to help your body get ready for sleep</p>
+    <div class="bm-wrap">
+      <div class="bm-circ" id="bm-circ"><span class="bm-txt" id="bm-txt">Ready</span></div>
+    </div>
+    <div class="bm-instr" id="bm-instr">Get comfortable and close your eyes gently</div>
+    <div class="bm-cycle" id="bm-cycle">Cycle 1 of 3</div>
+    <button class="bm-skip" onclick="skipBreathing()">Skip — Start Story</button>
+  </div>
+
+  <!-- Main listen view -->
+  <div id="listen-main">
+    <div class="lm-top">
+      <span class="lm-title" id="lm-title">Story Title</span>
+      <button class="lm-x" onclick="closeListeningMode()">✕</button>
+    </div>
+    <div class="lm-ring-wrap">
+      <div class="lm-ring lm-r4"></div>
+      <div class="lm-ring lm-r3"></div>
+      <div class="lm-ring lm-r2"></div>
+      <div class="lm-ring lm-r1"></div>
+      <div class="lm-moon-icon">🌙</div>
+    </div>
+    <div class="lm-text" id="lm-text">Getting the story ready…</div>
+    <div class="lm-sub" id="lm-sub">Just a moment</div>
+    <div class="lm-vstatus" id="lm-vstatus"></div>
+    <div class="lm-btns">
+      <button class="lm-btn" id="lm-pause-btn" onclick="toggleNarration()">⏸ Pause</button>
+      <button class="lm-btn pri" onclick="closeListeningMode()">✕ Stop</button>
+    </div>
+    <!-- Goodnight overlay -->
+    <div id="gn-overlay" class="hidden">
+      <div class="gn-stars" id="gn-stars"></div>
+      <div class="gn-moon">🌙</div>
+      <h2 class="gn-title">Sweet Dreams!</h2>
+      <p class="gn-sub">You listened to the whole story. Well done, little dreamer.</p>
+      <div class="gn-aff" id="gn-aff">Every story you hear makes your mind stronger and your heart braver.</div>
+      <button class="gn-btn" onclick="closeListeningMode()">Close & Rest 🌙</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BASIC READER ===== -->
+<div id="reader-ov" class="hidden">
+  <div class="reader-inner">
+    <div class="reader-hdr">
+      <button class="reader-close" onclick="closeReader()">←</button>
+      <h2 class="reader-title" id="reader-title"></h2>
+    </div>
+    <div class="reader-chs" id="reader-chs"></div>
+    <div class="reader-body" id="reader-body"></div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="app" style="display:none">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-moon"></div>
+    <h1 class="hero-title">Nin<span>diya</span></h1>
+    <p class="hero-tag">✦ Stories from the Heart of India ✦</p>
+    <div class="hero-chars">
+      <span class="hero-char">🐒</span>
+      <span class="hero-char">🦚</span>
+      <span class="hero-char">🐘</span>
+      <span class="hero-char">🌺</span>
+      <span class="hero-char">🦁</span>
+      <span class="hero-char">⭐</span>
+    </div>
+  </div>
+
+  <!-- Palace Silhouette -->
+  <div class="palace-wrap">
+    <svg viewBox="0 0 1440 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
+      <defs>
+  <pattern id="crn" x="0" y="0" width="20" height="10" patternUnits="userSpaceOnUse">
+    <rect x="0" y="0" width="9" height="8" fill="#04070F"/>
+    <rect x="11" y="0" width="9" height="8" fill="#04070F"/>
+  </pattern>
+
+  <filter id="winGlow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="2.2" result="blur"/>
+    <feMerge>
+      <feMergeNode in="blur"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+</defs>
+      <!-- Sky gradient strip -->
+      <rect x="0" y="0" width="1440" height="220" fill="url(#sk)" opacity="0"/>
+      <!-- Base wall -->
+      <rect x="0" y="120" width="1440" height="100" fill="#04070F"/>
+      <!-- Battlements row -->
+      <rect x="0" y="110" width="1440" height="15" fill="url(#crn)"/>
+      <rect x="0" y="110" width="1440" height="5" fill="#04070F"/>
+      <!-- Central dome -->
+      <ellipse cx="720" cy="80" rx="80" ry="55" fill="#04070F"/>
+      <rect x="696" y="70" width="48" height="55" fill="#04070F"/>
+      <!-- Finial -->
+      <rect x="717" y="25" width="6" height="60" fill="#04070F"/>
+      <circle cx="720" cy="23" r="5" fill="#04070F"/>
+      <!-- Left dome -->
+      <ellipse cx="420" cy="95" rx="55" ry="38" fill="#04070F"/>
+      <rect x="396" y="88" width="48" height="37" fill="#04070F"/>
+      <rect x="417" y="58" width="6" height="42" fill="#04070F"/>
+      <!-- Right dome -->
+      <ellipse cx="1020" cy="95" rx="55" ry="38" fill="#04070F"/>
+      <rect x="996" y="88" width="48" height="37" fill="#04070F"/>
+      <rect x="1017" y="58" width="6" height="42" fill="#04070F"/>
+      <!-- Left minaret -->
+      <rect x="180" y="50" width="18" height="75" fill="#04070F"/>
+      <path d="M180 50 Q189 30 198 50 Z" fill="#04070F"/>
+      <!-- Right minaret -->
+      <rect x="1242" y="50" width="18" height="75" fill="#04070F"/>
+      <path d="M1242 50 Q1251 30 1260 50 Z" fill="#04070F"/>
+      <!-- Far left minaret -->
+      <rect x="60" y="70" width="14" height="55" fill="#04070F"/>
+      <path d="M60 70 Q67 54 74 70 Z" fill="#04070F"/>
+      <!-- Far right minaret -->
+      <rect x="1366" y="70" width="14" height="55" fill="#04070F"/>
+      <path d="M1366 70 Q1373 54 1380 70 Z" fill="#04070F"/>
+
+     <!-- Palace windows — pushed further up into the domes -->
+<g filter="url(#winGlow)">
+  <!-- central dome -->
+  <rect x="709" y="82" width="9" height="16" rx="4.5" class="pw-anim" fill="#E8BA5C" opacity=".78"/>
+  <rect x="721" y="82" width="9" height="16" rx="4.5" class="pw-anim" fill="#E8BA5C" opacity=".72"/>
+  <rect x="715" y="102" width="9" height="12" rx="4.5" class="pw-anim" fill="#C9983A" opacity=".56"/>
+
+  <!-- left dome -->
+  <rect x="409" y="97" width="8" height="13" rx="4" class="pw-anim" fill="#E8BA5C" opacity=".68"/>
+  <rect x="421" y="97" width="8" height="13" rx="4" class="pw-anim" fill="#E8BA5C" opacity=".62"/>
+
+  <!-- right dome -->
+  <rect x="1011" y="97" width="8" height="13" rx="4" class="pw-anim" fill="#E8BA5C" opacity=".68"/>
+  <rect x="1023" y="97" width="8" height="13" rx="4" class="pw-anim" fill="#E8BA5C" opacity=".62"/>
+
+  <!-- left minaret -->
+  <rect x="184.5" y="80" width="6" height="10" rx="3" class="pw-anim" fill="#E8BA5C" opacity=".55"/>
+  <rect x="184.5" y="96" width="6" height="9" rx="3" class="pw-anim" fill="#C9983A" opacity=".44"/>
+
+  <!-- right minaret -->
+  <rect x="1249.5" y="80" width="6" height="10" rx="3" class="pw-anim" fill="#E8BA5C" opacity=".55"/>
+  <rect x="1249.5" y="96" width="6" height="9" rx="3" class="pw-anim" fill="#C9983A" opacity=".44"/>
+
+  <!-- far minarets -->
+  <rect x="64.5" y="90" width="4.5" height="8" rx="2.2" class="pw-anim" fill="#C9983A" opacity=".40"/>
+  <rect x="1371.5" y="90" width="4.5" height="8" rx="2.2" class="pw-anim" fill="#C9983A" opacity=".40"/>
+</g>
+      <!-- Cypress trees -->
+      <path d="M320 120 Q330 80 340 120 Q335 90 325 120Z" fill="#04070F"/>
+      <rect x="328" y="118" width="4" height="10" fill="#04070F"/>
+      <path d="M1100 120 Q1110 80 1120 120 Q1115 90 1105 120Z" fill="#04070F"/>
+      <rect x="1108" y="118" width="4" height="10" fill="#04070F"/>
+    </svg>
+  </div>
+
+  <!-- Main content -->
+  <div class="main jali-bg">
+    <div class="home-sections">
+  <div id="continue-card" class="home-card hidden"></div>
+
+  <div id="favourites-row" class="home-card hidden">
+    <div class="home-row">
+      <div class="home-row-head">
+        <div class="home-row-title">Favourites</div>
+      </div>
+      <div id="favourites-list" class="home-pill-list"></div>
+    </div>
+  </div>
+
+  <div id="recent-row" class="home-card hidden">
+    <div class="home-row">
+      <div class="home-row-head">
+        <div class="home-row-title">Recently Played</div>
+      </div>
+      <div id="recent-list" class="home-pill-list"></div>
+    </div>
+  </div>
+</div>
+<div class="search-wrap">
+  <span class="search-icon">🔎</span>
+  <input
+    id="story-search"
+    class="search-input"
+    type="text"
+    placeholder="Search stories, moods, morals, or sources..."
+    oninput="setSearchQuery(this.value)"
+  >
+  <button class="search-clear" onclick="clearSearch()">Clear</button>
+</div>
+<div class="lang-switch-wrap">
+  <span class="lang-switch-label">Language</span>
+  <div class="lang-switch">
+    <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">English</button>
+    <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिंदी</button>
+  </div>
+</div>    
+<!-- Filters -->
+    <div class="filter-bar">
+     <button class="fb active" data-group="age" onclick="filterAge('all',this)">All Ages</button>
+<button class="fb" data-group="age" onclick="filterAge('2-5',this)">Ages 2–5</button>
+<button class="fb" data-group="age" onclick="filterAge('5-8',this)">Ages 5–8</button>
+<button class="fb" data-group="age" onclick="filterAge('8-10',this)">Ages 8–10</button>
+
+<div style="width:1px;background:var(--cbr);margin:0 4px"></div>
+
+<button class="fb" data-group="cat" onclick="filterCat('all',this)">All Stories</button>
+<button class="fb" data-group="cat" onclick="filterCat('epic',this)">Epics</button>
+<button class="fb" data-group="cat" onclick="filterCat('folk',this)">Folklore</button>
+<button class="fb" data-group="cat" onclick="filterCat('wisdom',this)">Wisdom</button>
+    </div>
+
+    <div class="sec-head">Tonight's Stories</div>
+
+    <!-- Story Grid -->
+    <div class="story-grid" id="story-grid"></div>
+
+    <!-- Nostalgia Quote -->
+    <div class="quote-strip">
+      <blockquote>"Stories are the secret reservoir of values; change the stories individuals and nations live by and you change the individuals and nations."</blockquote>
+      <cite>— Ben Okri, inspired by India's ancient storytelling tradition</cite>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>Nindiya — A labour of love. Stories from the public domain. No ads. No data. Just stories.</p>
+      <p style="margin-top:6px">
+        <button onclick="openPP()">Privacy Policy</button> &nbsp;·&nbsp;
+        <button onclick="clearConsent()">Reset Consent</button> &nbsp;·&nbsp;
+        <span>Made with 🌙 for little dreamers</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PLAYER BAR ===== -->
+<div id="player-bar" style="display:none">
+  <div class="pb-info">
+    <div class="pb-thumb" id="pb-thumb">
+      <div class="pb-vinyl"></div>
+      <div class="pb-vdot"></div>
+      <span class="pb-emoji" id="pb-emoji">🎵</span>
+    </div>
+    <div class="pb-text">
+      <div class="pb-title" id="pb-title">Nindiya</div>
+      <div class="pb-sub" id="pb-sub">Bedtime Stories</div>
+    </div>
+    <button class="pb-heart" id="pb-heart" onclick="toggleHeart()">♡</button>
+  </div>
+  <div class="pb-center">
+    <div class="pb-controls">
+  <button class="pb-btn" onclick="prevTrack()" title="Previous">⏮</button>
+  <button class="pb-btn" onclick="restartTrack()" title="Restart">↺</button>
+  <button class="pb-play" id="pb-play" onclick="togglePlay()">▶</button>
+  <button class="pb-btn" onclick="nextTrack()" title="Next">⏭</button>
+  <div class="pb-eq" id="pb-eq">
+    <div class="pb-eq-bar"></div>
+    <div class="pb-eq-bar"></div>
+    <div class="pb-eq-bar"></div>
+    <div class="pb-eq-bar"></div>
+  </div>
+</div>
+    <div class="pb-progress">
+      <span class="pb-time" id="pb-cur">0:00</span>
+      <div class="pb-track" onclick="seekTo(event)"><div class="pb-fill" id="pb-fill"></div></div>
+      <span class="pb-time" id="pb-dur">—</span>
+    </div>
+  </div>
+  <div class="pb-right">
+  <div class="pb-vol">
+    <span class="pb-vi">🔈</span>
+    <input type="range" class="pb-vs" id="pb-vol" min="0" max="100" value="80" oninput="setVolume(this.value)">
+  </div>
+
+  <div class="sleep-wrap">
+  <button id="pb-sleep-btn" class="pb-bed" onclick="toggleSleepMenu()">😴 Sleep</button>
+
+  <div id="sleep-menu" class="sleep-menu hidden">
+    <div data-sleep="0" onclick="setSleepTimer(0)">Off</div>
+    <div data-sleep="5" onclick="setSleepTimer(5)">5 min</div>
+    <div data-sleep="10" onclick="setSleepTimer(10)">10 min</div>
+    <div data-sleep="15" onclick="setSleepTimer(15)">15 min</div>
+  </div>
+</div>
+
+  <button class="pb-bed" onclick="toggleThemeMenu()">🎨 Theme</button>
+</div>
+</div>
+
+<!-- Toast container -->
+ <div id="theme-menu" class="theme-menu hidden">
+  <button class="theme-opt" onclick="setUserTheme('auto')">Auto</button>
+  <button class="theme-opt" onclick="setUserTheme('day')">Day</button>
+  <button class="theme-opt" onclick="setUserTheme('evening')">Evening</button>
+  <button class="theme-opt" onclick="setUserTheme('night')">Night</button>
+</div>
+<div id="toast-ct"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
