@@ -229,19 +229,6 @@
 <!-- ===== LISTENING MODE ===== -->
 <div id="listening-mode" class="hidden">
 
-  <!-- Emotion check-in -->
-  <div id="emotion-check">
-    <h2 class="ec-title">How are you feeling right now?</h2>
-    <p class="ec-sub">Tell me how your heart feels — I will find the perfect story for you 🌙</p>
-    <div class="ec-row">
-      <button class="ec-btn" onclick="pickEmotion('happy')"><span class="ec-em">😄</span><span class="ec-lbl">Happy</span></button>
-      <button class="ec-btn" onclick="pickEmotion('calm')"><span class="ec-em">😌</span><span class="ec-lbl">Calm</span></button>
-      <button class="ec-btn" onclick="pickEmotion('tired')"><span class="ec-em">😴</span><span class="ec-lbl">Sleepy</span></button>
-      <button class="ec-btn" onclick="pickEmotion('sad')"><span class="ec-em">🥺</span><span class="ec-lbl">Sad</span></button>
-      <button class="ec-btn" onclick="pickEmotion('excited')"><span class="ec-em">🤩</span><span class="ec-lbl">Excited</span></button>
-    </div>
-  </div>
-
   <!-- Breathing exercise -->
   <div id="breath-modal" class="hidden">
     <h2 class="bm-title">Let's take a breath 🌬</h2>
@@ -441,7 +428,16 @@
     <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">English</button>
     <button class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिंदी</button>
   </div>
-</div>    
+</div>
+
+<div class="filter-bar mood-filter-bar">
+  <button class="fb active" data-group="mood" onclick="filterMood('all',this)">Any Mood</button>
+  <button class="fb" data-group="mood" onclick="filterMood('calming',this)">🌙 Calming</button>
+  <button class="fb" data-group="mood" onclick="filterMood('exciting',this)">⚡ Exciting</button>
+  <button class="fb" data-group="mood" onclick="filterMood('funny',this)">😄 Funny</button>
+  <button class="fb" data-group="mood" onclick="filterMood('touching',this)">💙 Touching</button>
+</div>
+
 <!-- Filters -->
     <div class="filter-bar">
      <button class="fb active" data-group="age" onclick="filterAge('all',this)">All Ages</button>

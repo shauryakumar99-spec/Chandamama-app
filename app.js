@@ -1672,6 +1672,7 @@ let breathPhase = null;
 let breathTimer = null;
 let ageFilter = 'all';
 let catFilter = 'all';
+let moodFilter = 'all';
 let searchQuery = '';
 let sleepTimerMinutes = null;
 let sleepTimeout = null;
@@ -1767,11 +1768,12 @@ function renderStories(){
   grid.innerHTML = '';
 
   const filteredStories = STORIES.filter(s => {
-    const ageOk = ageFilter === 'all' || s.age === ageFilter;
-    const catOk = catFilter === 'all' || s.cat === catFilter;
-    const searchOk = storyMatchesSearch(s);
-    return ageOk && catOk && searchOk;
-  });
+  const ageOk = ageFilter === 'all' || s.age === ageFilter;
+  const catOk = catFilter === 'all' || s.cat === catFilter;
+  const moodOk = moodFilter === 'all' || s.mood === moodFilter;
+  const searchOk = storyMatchesSearch(s);
+  return ageOk && catOk && moodOk && searchOk;
+});
 
   if(!filteredStories.length){
     grid.innerHTML = `<div class="no-results">${t('noResults')}</div>`;
@@ -1839,6 +1841,14 @@ function filterCat(v,btn){
   btn.classList.add('active');
   renderStories();
 }
+
+function filterMood(v,btn){
+  moodFilter = v;
+  document.querySelectorAll('.fb[data-group="mood"]').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderStories();
+}
+
 function setSearchQuery(value){
   searchQuery = (value || '').trim().toLowerCase();
   renderStories();
@@ -2018,34 +2028,42 @@ function closeReadingMode(){
 // ═══════════════════════════════════════════
 function openListeningMode(s){
   currentStoryId = s.id;
+
   document.getElementById('listening-mode').classList.remove('hidden');
-  document.getElementById('emotion-check').classList.remove('hidden');
   document.getElementById('breath-modal').classList.add('hidden');
   document.getElementById('gn-overlay').classList.add('hidden');
+
   document.getElementById('lm-title').textContent = s.emoji + ' ' + storyTitle(s);
   updatePlayerForStory(s);
-}
-function pickEmotion(e){
-  document.getElementById('emotion-check').classList.add('hidden');
-  // After emotion check, show breathing exercise
+
   startBreathing();
 }
+
+function pickEmotion(e){
+  // Mood step removed for MVP.
+  // Keeping this function as a harmless fallback so nothing breaks
+  // if any old onclick reference survives somewhere.
+  startBreathing();
+}
+
 function closeListeningMode(){
   stopNarration();
   stopVoiceDetector();
+
   document.getElementById('listening-mode').classList.add('hidden');
-  document.getElementById('emotion-check').classList.remove('hidden');
   document.getElementById('breath-modal').classList.add('hidden');
   document.getElementById('gn-overlay').classList.add('hidden');
+
   if (breathTimer) clearTimeout(breathTimer);
 }
 
 function hideListeningOverlayKeepPlayback(){
   stopVoiceDetector();
+
   document.getElementById('listening-mode').classList.add('hidden');
-  document.getElementById('emotion-check').classList.remove('hidden');
   document.getElementById('breath-modal').classList.add('hidden');
   document.getElementById('gn-overlay').classList.add('hidden');
+
   if (breathTimer) clearTimeout(breathTimer);
 }
 
